@@ -86,15 +86,22 @@ header {
 .logo-brand {
     display: flex;
     align-items: center;
-    gap: 0.8rem;
+    gap: 0.4rem;
     text-decoration: none;
 }
 
+
+
 .logo-img {
-    height: 48px;
-    width: auto;
-    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.12));
-    transition: transform 0.3s;
+    width: 85px;
+height: 85px;
+max-width: 85px;
+max-height: 85px;
+ object-fit: contain;
+ flex-shrink: 0;
+ display: block;
+ filter: drop-shadow(0 3px 6px rgba(0,0,0,0.12));
+ transition: transform 0.3s;
 }
 
 .logo-brand:hover .logo-img {
@@ -637,3 +644,6 @@ footer {
         border-radius: 16px;
     }
 }
+
+
+

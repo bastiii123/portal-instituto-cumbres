@@ -2,8 +2,17 @@ from flask import Flask, jsonify
 
 from database import obtener_conexion
 
+from pathlib import Path
 
-app = Flask(__name__)
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BASE_DIR / "practica"
+
+app = Flask(
+    __name__,
+    static_folder=str(FRONTEND_DIR),
+    static_url_path=""
+)
 
 
 @app.get("/api/health")
@@ -37,6 +46,9 @@ def verificar_sistema():
         if conexion is not None and conexion.is_connected():
             conexion.close()
 
+@app.get("/")
+def inicio():
+    return app.send_static_file("index.html")
 
 if __name__ == "__main__":
     app.run(debug=True)
