@@ -30,38 +30,100 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    const accessLinks = document.querySelectorAll('.card-link');
+   document.querySelectorAll('.card-link').forEach(link => {
+    link.addEventListener('click', function(event) {
+        const destino = this.getAttribute('href');
 
-    accessLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const cardTitle = link.parentElement.querySelector('h3').textContent;
-            
-            alert(`Accediendo al portal de: ${cardTitle}\n\nSerás redirigido a la plataforma institucional del ICCP.`);
-        });
+        // Los enlaces con destino real funcionan normalmente.
+        if (destino && destino !== '#') {
+            return;
+        }
+
+        // Mantener el aviso solo para enlaces sin configurar.
+        event.preventDefault();
+
+        const titulo = this.closest('.access-card')?.querySelector('h3')?.textContent || 'Servicio';
+
+        alert(`Accediendo al portal de: ${titulo}. Serás redirigido a la plataforma institucional ICCP.`);
     });
+});
 
-    const contactForm = document.querySelector('.contact-form');
+const contactForm = document.querySelector('.contact-form');
 
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault(); // Evita recargar la página
+if (contactForm) {
+    let enviando = false;
 
-            const nombreInput = contactForm.querySelector('input[placeholder="Nombre Completo"]');
-            const emailInput = contactForm.querySelector('input[placeholder="Correo Electrónico"]');
-            const asuntoInput = contactForm.querySelector('input[placeholder*="Asunto"]');
-            const mensajeInput = contactForm.querySelector('textarea');
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
 
-            if (!nombreInput.value.trim() || !emailInput.value.trim() || !mensajeInput.value.trim()) {
-                alert(' Por favor completa todos los campos obligatorios antes de enviar.');
-                return;
+        if (enviando) return;
+
+        const datos = {
+            nombre: contactForm.elements.nombre.value.trim(),
+            email: contactForm.elements.email.value.trim(),
+            asunto: contactForm.elements.asunto.value.trim(),
+            mensaje: contactForm.elements.mensaje.value.trim()
+        };
+
+        if (Object.values(datos).some(valor => !valor)) {
+            alert('Por favor, completa todos los campos.');
+            return;
+        }
+
+        const boton = contactForm.querySelector('button[type="submit"]');
+        const textoOriginal = boton ? boton.textContent : '';
+
+        enviando = true;
+
+        if (boton) {
+            boton.disabled = true;
+            boton.textContent = 'Enviando...';
+        }
+
+        try {
+            const respuesta = await fetch('/api/contacto', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(datos)
+            });
+
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    resultado.mensaje || 'No fue posible registrar la consulta.'
+                );
             }
 
-            alert(`¡Mensaje enviado con éxito!\n\nGracias ${nombreInput.value.trim()}, nos pondremos en contacto al correo (${emailInput.value.trim()}) a la brevedad.`);
+            alert(
+                '¡Consulta registrada correctamente!\n\n' +
+                'Gracias por comunicarte con el Instituto Cumbres de ' +
+                'Cóndores Poniente.\n\n' +
+                'Para obtener más información, puedes acudir ' +
+                'presencialmente al establecimiento. Los días y horarios ' +
+                'de atención serán informados próximamente.'
+            );
 
             contactForm.reset();
-        });
-    }
+
+        } catch (error) {
+            alert(
+                error.message ||
+                'Ocurrió un problema al enviar la consulta.'
+            );
+
+        } finally {
+            enviando = false;
+
+            if (boton) {
+                boton.disabled = false;
+                boton.textContent = textoOriginal;
+            }
+        }
+    });
+}
 
     const backToTopBtn = document.createElement('button');
     backToTopBtn.innerHTML = '↑';

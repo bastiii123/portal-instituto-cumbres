@@ -12,7 +12,7 @@
     <!-- BARRA SUPERIOR INFORMATIVA -->
     <div class="top-bar">
         <div class="top-bar-container">
-            <span>📍 Av. Brasil 7965, Renca | 📞 +56 9 6472 1190</span>
+            <span>📍 Av. Brasil 7965, Renca | 📞 +569 5384 1912</span>
             <div class="top-links">
                 <a href="https://www.instagram.com/iccp.oficial/" target="_blank">Instagram @iccp.oficial</a>
                 <a href="#contacto">Admisión 2027</a>
@@ -95,7 +95,7 @@
                 <div class="access-icon red">📊</div>
                 <h3>Documentos Institucionales</h3>
                 <p>Consulta reglamentos, protocolos y documentos oficiales del instituto.</p>
-                <a href="#" class="card-link">Ver Plataforma &rarr;</a>
+                <a href="informacion.html" class="card-link">Ver Información &rarr;</a>
             </div>
             <div class="access-card">
                 <div class="access-icon yellow">📷</div>
@@ -207,24 +207,72 @@
     </section>
 
     <!-- CONTACTO -->
-    <section id="contacto" class="contact-section">
-        <div class="contact-card">
-            <div class="section-title">
-                <h2 style="color: white;">Contáctate con el ICCP</h2>
-                <p style="color: #E2E8F0;">Consultas sobre postulaciones SAE, matrículas y especialidades</p>
-            </div>
-            <!-- Para activar el envío a tu correo, cambia TU_ID_DE_FORMSPREE por el código de formspree.io -->
-            <form class="contact-form" action="https://formspree.io/f/xppdzlwb" method="POST">
-                <div class="form-group">
-                    <input type="text" name="nombre" placeholder="Nombre Completo" required>
-                    <input type="email" name="email" placeholder="Correo Electrónico" required>
-                </div>
-                <input type="text" name="asunto" placeholder="Asunto o Curso de Interés (Ej: 3° Medio Programación)" required>
-                <textarea name="mensaje" placeholder="Escribe tu mensaje aquí..." required></textarea>
-                <button type="submit" class="btn btn-primary btn-block">Enviar Consulta</button>
-            </form>
+<section id="contacto" class="contact-section">
+    <div class="contact-card">
+
+        <div class="section-title">
+            <h2 style="color: white;">Contáctate con el ICCP</h2>
+            <p style="color: #E2E8F0;">
+                Consultas sobre postulaciones SAE, matrículas y especialidades
+            </p>
         </div>
-    </section>
+
+        <form
+            class="contact-form"
+            id="formulario-contacto"
+            method="POST"
+        >
+
+            <div class="form-group">
+                <input
+                    type="text"
+                    name="nombre"
+                    placeholder="Nombre Completo"
+                    required
+                >
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Correo Electrónico"
+                    required
+                >
+            </div>
+
+        <select name="asunto" id="asunto" required>
+            <option value="" disabled selected>Selecciona el motivo de tu consulta</option>
+            <option value="Consulta general">Consulta general</option>
+            <option value="7° Básico">7° Básico</option>
+            <option value="8° Básico">8° Básico</option>
+            <option value="1° Medio">1° Medio</option>
+            <option value="2° Medio">2° Medio</option>
+            <option value="3° Medio - Científico Humanista">3° Medio - Científico Humanista</option>
+            <option value="4° Medio - Científico Humanista">4° Medio - Científico Humanista</option>
+            <option value="3° Medio - Programación">3° Medio - Programación</option>
+            <option value="4° Medio - Programación">4° Medio - Programación</option>
+            <option value="3° Medio - Atención de Párvulos">3° Medio - Atención de Párvulos</option>
+            <option value="4° Medio - Atención de Párvulos">4° Medio - Atención de Párvulos</option>
+            <option value="Documentos institucionales">Documentos institucionales</option>
+            <option value="Otra consulta">Otra consulta</option>
+        </select>
+            <textarea
+                name="mensaje"
+                placeholder="Escribe tu mensaje aquí..."
+                required
+            ></textarea>
+
+            <button
+                type="submit"
+                class="btn btn-primary btn-block"
+            >
+                Enviar Consulta
+            </button>
+
+        </form>
+
+    </div>
+</section>
+
 
     <!-- FOOTER -->
     <footer>

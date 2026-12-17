@@ -549,13 +549,18 @@ nav a:hover, nav a.active {
     gap: 1rem;
 }
 
-.contact-form input, .contact-form textarea {
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
     width: 100%;
     padding: 0.95rem 1.1rem;
     border-radius: 10px;
     border: none;
     font-size: 0.95rem;
+    font-family: inherit;
     outline: none;
+    background-color: white;
+    color: var(--text-main);
 }
 
 .contact-form textarea {

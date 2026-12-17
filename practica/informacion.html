@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información Institucional | ICCP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .info-hero {
+            background: linear-gradient(135deg, #063988, #0A58CA);
+            color: white;
+            padding: 65px 24px;
+            text-align: center;
+        }
+
+        .info-hero h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            margin-bottom: 15px;
+        }
+
+        .info-hero p {
+            max-width: 700px;
+            margin: auto;
+            color: #E2E8F0;
+        }
+
+        .info-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 45px 24px;
+        }
+
+        .info-navigation {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 45px;
+        }
+
+        .info-navigation a {
+            padding: 12px 18px;
+            background: white;
+            color: #063988;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .info-navigation a:hover {
+            background: #0A58CA;
+            color: white;
+        }
+
+        .info-section {
+            margin-bottom: 55px;
+            scroll-margin-top: 150px;
+        }
+
+        .info-section h2 {
+            color: #063988;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-left: 5px solid #E61F26;
+            padding-left: 15px;
+        }
+
+        .info-section > p {
+            margin-bottom: 20px;
+            color: #64748B;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 20px;
+        }
+
+        .info-box {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(10,88,202,0.06);
+        }
+
+        .info-box h3 {
+            color: #063988;
+            margin-bottom: 12px;
+        }
+
+        .info-box p,
+        .info-box li {
+            color: #475569;
+        }
+
+        .info-box ul {
+            padding-left: 20px;
+        }
+
+        .info-box li {
+            margin-bottom: 8px;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .info-table th,
+        .info-table td {
+            padding: 13px;
+            border-bottom: 1px solid #E2E8F0;
+            text-align: left;
+        }
+
+        .info-table th {
+            background: #EBF3FF;
+            color: #063988;
+        }
+
+        .document-card {
+            background: linear-gradient(135deg, #063988, #0A58CA);
+            color: white;
+            padding: 40px 25px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .document-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .document-card p {
+            color: #E2E8F0;
+            margin-bottom: 25px;
+        }
+
+        .document-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .document-buttons a {
+            padding: 13px 22px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .document-view {
+            background: white;
+            color: #063988;
+        }
+
+        .document-download {
+            background: #E61F26;
+            color: white;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #0A58CA;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .info-container {
+                padding: 30px 16px;
+            }
+
+            .info-table {
+                font-size: 0.85rem;
+            }
+
+            .info-table th,
+            .info-table td {
+                padding: 9px;
+            }
+
+            .document-buttons a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <span>📍 Av. Brasil 7965, Renca | 📞 +569 5384 1912</span>
+
+            <div class="top-links">
+                <a href="https://www.instagram.com/iccp.oficial/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Instagram @iccp.oficial
+                </a>
+
+                <a href="index.html#contacto">Admisión 2027</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ENCABEZADO ORIGINAL -->
+    <header>
+        <div class="nav-container">
+
+            <a href="index.html#inicio" class="logo-brand">
+                <img
+                    src="logo-iccp.poniente.png"
+                    alt="Emblema del Instituto Cumbre de Cóndores Poniente"
+                    class="logo-img"
+                >
+
+                <div class="logo-text-group">
+                    <span class="logo-title">CUMBRES DE CÓNDORES</span>
+                    <span class="logo-sub">INSTITUTO PONIENTE - RENCA</span>
+                </div>
+            </a>
+
+            <nav aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html#inicio">Inicio</a></li>
+                    <li><a href="index.html#nosotros">Nosotros</a></li>
+                    <li><a href="index.html#portales">Servicios</a></li>
+                    <li><a href="index.html#academico">Académico</a></li>
+                    <li><a href="index.html#noticias">Noticias</a></li>
+                    <li><a href="index.html#contacto" class="nav-btn">Contacto</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- PRESENTACIÓN -->
+    <section class="info-hero">
+        <h1>Información Institucional</h1>
+        <p>
+            Conoce los horarios, normas de convivencia, información
+            académica y documentos oficiales del Instituto Cumbres
+            de Cóndores Poniente.
+        </p>
+    </section>
+
+    <main class="info-container">
+
+        <a href="index.html#portales" class="back-link">
+            ← Volver a la página principal
+        </a>
+
+        <!-- MENÚ INTERNO -->
+        <nav class="info-navigation" aria-label="Secciones de información institucional">
+            <a href="#datos">Información general</a>
+            <a href="#horarios">Horarios</a>
+            <a href="#convivencia">Convivencia</a>
+            <a href="#admision">Admisión</a>
+            <a href="#documentos">Documentos</a>
+        </nav>
+
+        <!-- INFORMACIÓN GENERAL -->
+        <section id="datos" class="info-section">
+
+            <h2>Información General</h2>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <h3>🏫 Establecimiento</h3>
+                    <p><strong>Nombre:</strong> Instituto Cumbres de Cóndores Poniente</p>
+                    <p><strong>RBD:</strong> 31153-7</p>
+                    <p><strong>Dirección:</strong> Av. Brasil 7965, Renca</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>📞 Contacto</h3>
+                    <p><strong>Teléfono:</strong> +56 9 5384 1912</p>
+                    <p><strong>Correo:</strong> liceoiccp@sleplosparques.gob.cl</p>
+                    <p><strong>Comuna:</strong> Renca</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>🎓 Enseñanza</h3>
+                    <ul>
+                        <li>7° y 8° Básico</li>
+                        <li>1° a 4° Medio</li>
+                        <li>Formación Científico-Humanista</li>
+                        <li>Especialidad de Programación</li>
+                        <li>Especialidad de Atención de Párvulos</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- HORARIOS -->
+        <section id="horarios" class="info-section">
+
+            <h2>Horarios de Clases</h2>
+
+            <p>
+                Horarios establecidos en el Reglamento Interno
+                y Manual de Convivencia Escolar 2026.
+            </p>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <h3>📘 7° y 8° Básico</h3>
+
+                    <table class="info-table">
+                        <thead>
+                            <tr>
+                                <th>Días</th>
+                                <th>Horario</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Lunes, martes, jueves y viernes</td>
+                                <td>08:00 a 15:15</td>
+                            </tr>
+
+                            <tr>
+                                <td>Miércoles</td>
+                                <td>08:00 a 13:45</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box">
+                    <h3>📗 Enseñanza Media</h3>
+
+                    <table class="info-table">
+                        <thead>
+                            <tr>
+                                <th>Días</th>
+                                <th>Horario</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Lunes, martes, jueves y viernes</td>
+                                <td>08:00 a 16:15</td>
+                            </tr>
+
+                            <tr>
+                                <td>Miércoles</td>
+                                <td>08:00 a 13:45</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <p style="margin-top: 18px;">
+                <strong>Importante:</strong> Estos corresponden a horarios
+                de clases y no necesariamente a horarios de atención
+                de público.
+            </p>
+
+        </section>
+
+        <!-- CONVIVENCIA -->
+        <section id="convivencia" class="info-section">
+
+            <h2>Reglamento de Convivencia Escolar</h2>
+
+            <p>
+                El reglamento interno establece las normas,
+                derechos, deberes y procedimientos que orientan
+                la convivencia de la comunidad educativa.
+            </p>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <h3>🤝 Derechos y deberes</h3>
+                    <p>
+                        El documento contempla los derechos y
+                        responsabilidades de estudiantes, apoderados
+                        y demás integrantes de la comunidad escolar.
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <h3>📋 Normas de convivencia</h3>
+                    <p>
+                        Contiene disposiciones relacionadas con la
+                        convivencia, el respeto mutuo y las normas
+                        de funcionamiento del establecimiento.
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <h3>🛡️ Protocolos institucionales</h3>
+                    <p>
+                        Incluye procedimientos de actuación ante
+                        diferentes situaciones que pueden afectar
+                        a la comunidad educativa.
+                    </p>
+                </div>
+
+            </div>
+
+            <p style="margin-top: 20px;">
+                Para conocer las normas específicas y sus procedimientos,
+                consulta el reglamento completo disponible al final
+                de esta página.
+            </p>
+
+        </section>
+
+        <!-- ADMISIÓN -->
+        <section id="admision" class="info-section">
+
+            <h2>Admisión y Matrícula</h2>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <h3>📝 Sistema de Admisión Escolar</h3>
+                    <p>
+                        Las postulaciones de estudiantes nuevos
+                        se realizan mediante el Sistema de Admisión
+                        Escolar (SAE), según corresponda.
+                    </p>
+
+                    <a
+                        href="https://www.sistemadeadmisionescolar.cl/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="card-link"
+                    >
+                        Ir al sitio del SAE →
+                    </a>
+                </div>
+
+                <div class="info-box">
+                    <h3>📚 Matrícula</h3>
+                    <p>
+                        Los procedimientos y requisitos de matrícula
+                        se encuentran establecidos en la normativa
+                        institucional.
+                    </p>
+
+                    <p>
+                        Para conocer los antecedentes específicos,
+                        revisa el reglamento o realiza una consulta
+                        directamente al instituto.
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <h3>💬 Consultas</h3>
+                    <p>
+                        ¿Tienes preguntas sobre los cursos,
+                        especialidades o procesos de admisión?
+                    </p>
+
+                    <a href="index.html#contacto" class="card-link">
+                        Ir al formulario de contacto →
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DOCUMENTOS -->
+        <section id="documentos" class="info-section">
+
+            <h2>Documentos Institucionales</h2>
+
+            <p>
+                Consulta la documentación oficial disponible
+                para la comunidad educativa.
+            </p>
+
+            <div class="document-card">
+
+                <h3>📄 Reglamento Interno y Manual de Convivencia Escolar 2026</h3>
+
+                <p>
+                    Accede al documento completo para conocer
+                    las normas, procedimientos y protocolos
+                    del establecimiento.
+                </p>
+
+                <div class="document-buttons">
+
+                   
+                    <a
+                        href="documentos/reglamento-convivencia-2026.pdf"
+                        download="reglamento-convivencia-2026.pdf"
+                        class="document-download"
+                    >
+                        Descargar PDF
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <h3>Instituto Cumbres de Cóndores Poniente (ICCP)</h3>
+                <p>Educación pública, gratuita e inclusiva en la Comuna de Renca.</p>
+            </div>
+
+            <div class="footer-copy">
+                <p>
+                    © 2026 Instituto ICCP Poniente.
+                    Síguenos en
+                    <a
+                        href="https://www.instagram.com/iccp.oficial/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style="color: #60A5FA; text-decoration: underline;"
+                    >
+                        @iccp.oficial
+                    </a>
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>
