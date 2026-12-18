@@ -82,3 +82,15 @@ CREATE TABLE IF NOT EXISTS mensajes_contacto (
 
     INDEX idx_contacto_fecha (fecha_recepcion)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+
+-- 6. Usuarios administrativos del portal ICCP
+
+CREATE TABLE IF NOT EXISTS usuarios_admin (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    usuario VARCHAR(100) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    activo BOOLEAN NOT NULL DEFAULT TRUE,
+    creado_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
