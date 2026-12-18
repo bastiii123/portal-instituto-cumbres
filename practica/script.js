@@ -169,3 +169,96 @@ if (contactForm) {
     });
 
 });
+
+
+// NOTICIAS DINÁMICAS DEL ICCP
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    const contenedorNoticias = document.querySelector('.news-grid');
+
+    if (!contenedorNoticias) return;
+
+    async function cargarNoticias() {
+
+        try {
+            const respuesta = await fetch('/api/noticias');
+
+            if (!respuesta.ok) {
+                throw new Error('No fue posible cargar las noticias.');
+            }
+
+            const resultado = await respuesta.json();
+
+            if (!resultado.ok) {
+                throw new Error('El servidor no pudo obtener las noticias.');
+            }
+
+            contenedorNoticias.innerHTML = '';
+
+            if (!resultado.noticias.length) {
+
+                const aviso = document.createElement('p');
+
+                aviso.textContent =
+                    'Actualmente no hay noticias institucionales disponibles.';
+
+                contenedorNoticias.appendChild(aviso);
+
+                return;
+            }
+
+            resultado.noticias.forEach(noticia => {
+
+                const tarjeta = document.createElement('article');
+                tarjeta.className = 'news-card';
+
+                const informacion = document.createElement('div');
+                informacion.className = 'news-info';
+
+                const categoria = document.createElement('span');
+                categoria.className = 'news-date';
+                categoria.textContent = noticia.categoria || 'Institucional';
+
+                const titulo = document.createElement('h3');
+                titulo.textContent = noticia.titulo;
+
+                const resumen = document.createElement('p');
+                resumen.textContent = noticia.resumen || '';
+
+                informacion.appendChild(categoria);
+                informacion.appendChild(titulo);
+                informacion.appendChild(resumen);
+
+                if (noticia.imagen_url) {
+
+                    const imagenContenedor = document.createElement('div');
+                    imagenContenedor.className = 'news-img-box';
+
+                    const imagen = document.createElement('img');
+
+                    imagen.src = noticia.imagen_url;
+                    imagen.alt = noticia.titulo;
+                    imagen.loading = 'lazy';
+
+                    imagenContenedor.appendChild(imagen);
+                    tarjeta.appendChild(imagenContenedor);
+                }
+
+                tarjeta.appendChild(informacion);
+                contenedorNoticias.appendChild(tarjeta);
+
+            });
+
+        } catch (error) {
+
+            console.error('Error al cargar noticias:', error);
+
+            contenedorNoticias.textContent =
+                'No fue posible cargar las noticias en este momento.';
+        }
+    }
+
+    cargarNoticias();
+
+});

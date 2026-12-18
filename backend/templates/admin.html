@@ -1,545 +1,421 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Panel Administrativo | ICCP</title>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #F4F7FA;
-            color: #1E293B;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        header {
-            background: #063988;
-            color: white;
-            padding: 20px;
-        }
-
-        .header-content {
-            max-width: 1100px;
-            margin: auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: 1.5rem;
-        }
-
-        main {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        .panel-card {
-            background: white;
-            border-radius: 16px;
-            padding: 25px;
-            margin-bottom: 25px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
-        }
-
-        h2 {
-            color: #063988;
-            margin-top: 0;
-        }
-
-        .noticia {
-            padding: 15px;
-            border-bottom: 1px solid #E2E8F0;
-        }
-
-        .noticia:last-child {
-            border-bottom: none;
-        }
-
-        .estado {
-            display: inline-block;
-            padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 700;
-        }
-
-        .publicada {
-            background: #DCFCE7;
-            color: #166534;
-        }
-
-        .borrador {
-            background: #FEF3C7;
-            color: #92400E;
-        }
-
-        button {
-            background: #E61F26;
-            color: white;
-            border: none;
-            padding: 12px 18px;
-            border-radius: 10px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #C4131A;
-        }
-
-        .mensaje {
-            padding: 12px;
-            background: #EBF3FF;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-
-        .volver {
-            color: #0A58CA;
-            text-decoration: none;
-            font-weight: 700;
-        }
-        .form-noticia {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 25px;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Administrativo | ICCP</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+* {
+    box-sizing:border-box
 }
-
+body {
+    margin:0;
+    background:#F4F7FA;
+    color:#1E293B;
+    font-family:'Plus Jakarta Sans',sans-serif
+}
+header {
+    background:#063988;
+    color:white;
+    padding:20px
+}
+.header-content {
+    max-width:1100px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px
+}
+h1 {
+    margin:0;
+    font-size:1.5rem
+}
+main {
+    max-width:1100px;
+    margin:40px auto;
+    padding:0 20px
+}
+.panel-card {
+    background:white;
+    border-radius:16px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 8px 25px rgba(0,0,0,.05)
+}
+h2 {
+    color:#063988;
+    margin-top:0
+}
+.noticia {
+    padding:15px;
+    border-bottom:1px solid #E2E8F0
+}
+.noticia:last-child {
+    border-bottom:0
+}
+.estado {
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:.8rem;
+    font-weight:700
+}
+.publicada {
+    background:#DCFCE7;
+    color:#166534
+}
+.borrador {
+    background:#FEF3C7;
+    color:#92400E
+}
+button {
+    background:#E61F26;
+    color:white;
+    border:0;
+    padding:12px 18px;
+    border-radius:10px;
+    font-weight:700;
+    cursor:pointer
+}
+button:hover {
+    filter:brightness(.9)
+}
+.mensaje {
+    padding:12px;
+    background:#EBF3FF;
+    border-radius:8px;
+    margin-bottom:15px
+}
+.volver {
+    color:#0A58CA;
+    text-decoration:none;
+    font-weight:700
+}
+.form-noticia {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:25px
+}
 .form-noticia label {
-    font-weight: 700;
-    color: #063988;
+    font-weight:700;
+    color:#063988
 }
-
-.form-noticia input,
-.form-noticia select,
+.form-noticia input,.form-noticia select,.form-noticia textarea {
+    width:100%;
+    padding:13px;
+    border:1px solid #CBD5E1;
+    border-radius:10px;
+    font:inherit;
+    background:white;
+    color:#1E293B
+}
 .form-noticia textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #CBD5E1;
-    border-radius: 10px;
-    font: inherit;
-    background: white;
-    color: #1E293B;
+    resize:vertical
 }
-
-.form-noticia textarea {
-    resize: vertical;
+.form-noticia input:focus,.form-noticia select:focus,.form-noticia textarea:focus {
+    outline:2px solid #0A58CA;
+    outline-offset:1px
 }
-
-.form-noticia input:focus,
-.form-noticia select:focus,
-.form-noticia textarea:focus {
-    outline: 2px solid #0A58CA;
-    outline-offset: 1px;
+.acciones-noticia,.acciones-administracion {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:15px;
+    align-items:center
 }
-
-.acciones-noticia {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 15px;
-}
-
 .acciones-noticia button {
-    flex: 1;
-    min-width: 160px;
+    flex:1;
+    min-width:160px
 }
-
 .btn-publicar {
-    background: #0A58CA;
+    background:#0A58CA
 }
-
-.btn-publicar:hover {
-    background: #063988;
-}
-/* Acciones administrativas de noticias */
-
-.acciones-administracion {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 18px;
-    align-items: center;
-}
-
 .acciones-administracion form {
-    margin: 0;
+    margin:0
 }
-
-.acciones-administracion button,
-.acciones-administracion a {
-    display: inline-block;
-    padding: 10px 15px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
+.acciones-administracion button,.acciones-administracion a {
+    display:inline-block;
+    padding:10px 15px;
+    border-radius:8px;
+    font-size:.9rem;
+    font-weight:700;
+    text-decoration:none
 }
-
 .accion-editar {
-    background: #EBF3FF;
-    color: #063988;
+    background:#EBF3FF;
+    color:#063988
 }
-
 .acciones-administracion .accion-publicar {
-    background: #15803D;
-    color: white;
+    background:#15803D
 }
-
 .acciones-administracion .accion-ocultar {
-    background: #D97706;
-    color: white;
+    background:#D97706
 }
-
 .acciones-administracion .accion-eliminar {
-    background: #DC2626;
-    color: white;
+    background:#DC2626
 }
-
-.acciones-administracion button:hover,
-.acciones-administracion a:hover {
-    opacity: 0.85;
+/* Seccion nueva: consultas recibidas */
+.lista-consultas {
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    margin-top:25px
 }
-    </style>
-</head>
-
+.consulta-card {
+    background:#F8FAFC;
+    border:1px solid #E2E8F0;
+    border-radius:14px;
+    padding:22px
+}
+.consulta-encabezado {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:15px
+}
+.consulta-encabezado h3 {
+    margin:0;
+    color:#063988
+}
+.consulta-card p {
+    margin:9px 0;
+    overflow-wrap:anywhere
+}
+.consulta-mensaje {
+    background:white;
+    padding:18px;
+    border-radius:10px;
+    border-left:4px solid #0A58CA;
+    margin-top:18px
+}
+.consulta-mensaje p {
+    white-space:pre-wrap;
+    overflow-wrap:anywhere
+}
+.consulta-acciones {
+    display:flex;
+    gap:12px;
+    margin-top:18px
+}
+.consulta-acciones .btn-revisado {
+    background:#15803D
+}
+.consulta-acciones .btn-pendiente {
+    background:#D97706
+}
+@media(max-width:600px) {
+    .panel-card {
+    padding:18px
+}
+.consulta-card {
+    padding:16px
+}
+.consulta-acciones form,.consulta-acciones button {
+    width:100%
+}
+}
+</style></head>
 <body>
-
     <header>
         <div class="header-content">
-
-            <h1>Panel Administrativo ICCP</h1>
-
-            <form
-                method="POST"
-                action="{{ url_for('logout_admin') }}"
-            >
-                <input
-                    type="hidden"
-                    name="csrf_token"
-                    value="{{ csrf_token() }}"
-
-                >
-
-                <button type="submit">
-                    Cerrar sesión
+            <h1>Panel Administrativo ICCP
+            </h1>
+            <form method="POST" action="{{ url_for('logout_admin') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit">Cerrar sesion
                 </button>
             </form>
-
         </div>
     </header>
-
     <main>
         <section class="panel-card">
-
-    <h2>Crear noticia institucional</h2>
-
-    <p>
-        Completa los datos para registrar una publicación.
-        Puedes guardarla como borrador o publicarla.
-    </p>
-
-    <form
-        method="POST"
-        action="{{ url_for('crear_noticia') }}"
-        class="form-noticia"
-    >
-
-        <input
-            type="hidden"
-            name="csrf_token"
-            value="{{ csrf_token() }}"
-        >
-
-        <label for="titulo">Título de la noticia</label>
-
-        <input
-            type="text"
-            id="titulo"
-            name="titulo"
-            maxlength="200"
-            required
-        >
-
-        <label for="categoria_id">Categoría</label>
-
-        <select
-            id="categoria_id"
-            name="categoria_id"
-            required
-        >
-            <option value="">Selecciona una categoría</option>
-
-            {% for categoria in categorias %}
-                <option value="{{ categoria.id }}">
-                    {{ categoria.nombre }}
-                </option>
-            {% endfor %}
-        </select>
-
-        <label for="resumen">Resumen</label>
-
-        <textarea
-            id="resumen"
-            name="resumen"
-            maxlength="500"
-            rows="3"
-        ></textarea>
-
-        <label for="contenido">Contenido completo</label>
-
-        <textarea
-            id="contenido"
-            name="contenido"
-            rows="8"
-            required
-        ></textarea>
-
-        <label for="imagen_url">Dirección de imagen (opcional)</label>
-
-        <input
-            type="text"
-            id="imagen_url"
-            name="imagen_url"
-            maxlength="500"
-            placeholder="https://..."
-        >
-
-        <div class="acciones-noticia">
-
-            <button
-                type="submit"
-                name="accion"
-                value="borrador"
-            >
-                Guardar borrador
-            </button>
-
-            <button
-                type="submit"
-                name="accion"
-                value="publicar"
-                class="btn-publicar"
-            >
-                Publicar noticia
-            </button>
-
-        </div>
-
-    </form>
-
-</section>
-        <div class="panel-card">
-
-            <h2>Bienvenido, {{ session['admin_usuario'] }}</h2>
-
-            <p>
-                Desde este panel podrás gestionar
-                las publicaciones institucionales.
+            <h2>Crear noticia institucional
+            </h2>
+            <p>Completa los datos para registrar una publicacion. Puedes guardarla como borrador o publicarla.
             </p>
-
-            <a href="/" class="volver">
-                Ver página principal →
+            <form method="POST" action="{{ url_for('crear_noticia') }}" class="form-noticia">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="titulo">Titulo de la noticia
+                </label>
+                <input type="text" id="titulo" name="titulo" maxlength="200" required>
+                <label for="categoria_id">Categoria
+                </label>
+                <select id="categoria_id" name="categoria_id" required>
+                    <option value="">Selecciona una categoria
+                    </option>
+                    {% for categoria in categorias %}
+                        <option value="{{ categoria.id }}">{{ categoria.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <label for="resumen">Resumen
+                </label>
+                <textarea id="resumen" name="resumen" maxlength="500" rows="3">
+                </textarea>
+                <label for="contenido">Contenido completo
+                </label>
+                <textarea id="contenido" name="contenido" rows="8" required>
+                </textarea>
+                <label for="imagen_url">Direccion de imagen (opcional)
+                </label>
+                <input type="text" id="imagen_url" name="imagen_url" maxlength="500" placeholder="https://...">
+                <div class="acciones-noticia">
+                    <button type="submit" name="accion" value="borrador">Guardar borrador
+                    </button>
+                    <button type="submit" name="accion" value="publicar" class="btn-publicar">Publicar noticia
+                    </button>
+                </div>
+            </form>
+        </section>
+        <div class="panel-card">
+            <h2>Bienvenido, {{ session['admin_usuario'] }}
+            </h2>
+            <p>Desde este panel podras gestionar las publicaciones institucionales.
+            </p>
+            <a href="/" class="volver">Ver pagina principal &rarr;
             </a>
-
         </div>
-
         {% with mensajes = get_flashed_messages() %}
             {% if mensajes %}
                 {% for mensaje in mensajes %}
-                    <div class="mensaje" role="status">
-                        {{ mensaje }}
+                    <div class="mensaje" role="status">{{ mensaje }}
                     </div>
                 {% endfor %}
             {% endif %}
         {% endwith %}
-
         <section class="panel-card">
-
-            <h2>Noticias institucionales</h2>
-
+            <h2>Noticias institucionales
+            </h2>
             {% if noticias %}
-
                 {% for noticia in noticias %}
-
                     <div class="noticia">
-
-                        <h3>{{ noticia.titulo }}</h3>
-
-                        <p>
-                            {{ noticia.resumen or 'Sin resumen' }}
+                        <h3>{{ noticia.titulo }}
+                        </h3>
+                        <p>{{ noticia.resumen or 'Sin resumen' }}
                         </p>
-
-                        <p>
-                            Categoría: {{ noticia.categoria }}
+                        <p>Categoria: {{ noticia.categoria }}
                         </p>
-
                         {% if noticia.publicada %}
-
-                            <span class="estado publicada">
-                                Publicada
+                            <span class="estado publicada">Publicada
                             </span>
-
                         {% else %}
-
-                            <span class="estado borrador">
-                                Borrador
+                            <span class="estado borrador">Borrador
                             </span>
-
                         {% endif %}
-<div class="acciones-administracion">
-
-    <!-- EDITAR -->
-    <a
-        href="{{ url_for('editar_noticia', noticia_id=noticia.id) }}"
-        class="accion-editar"
-    >
-        ✏️ Editar
-    </a>
-
-    <!-- PUBLICAR U OCULTAR -->
-    <form
-        method="POST"
-        action="{{ url_for('cambiar_estado_noticia', noticia_id=noticia.id) }}"
-    >
-
-        <input
-            type="hidden"
-            name="csrf_token"
-            value="{{ csrf_token() }}"
-        >
-
-        {% if noticia.publicada %}
-
-            <button
-                type="submit"
-                name="accion"
-                value="ocultar"
-                class="accion-ocultar"
-            >
-                Ocultar
-            </button>
-
-        {% else %}
-
-            <button
-                type="submit"
-                name="accion"
-                value="publicar"
-                class="accion-publicar"
-            >
-                Publicar
-            </button>
-
-        {% endif %}
-
-    </form>
-
-    <!-- ELIMINAR -->
-    <form
-        method="POST"
-        action="{{ url_for('eliminar_noticia', noticia_id=noticia.id) }}"
-        class="form-eliminar"
-    >
-
-        <input
-            type="hidden"
-            name="csrf_token"
-            value="{{ csrf_token() }}"
-        >
-
-        <input
-            type="hidden"
-            name="confirmacion"
-            value="ELIMINAR"
-        >
-
-        <button
-            type="submit"
-            class="accion-eliminar"
-        >
-            Eliminar
-        </button>
-
-    </form>
-
-</div>
+                        <div class="acciones-administracion">
+                            <a href="{{ url_for('editar_noticia', noticia_id=noticia.id) }}" class="accion-editar">Editar
+                            </a>
+                            <form method="POST" action="{{ url_for('cambiar_estado_noticia', noticia_id=noticia.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                {% if noticia.publicada %}
+                                    <button type="submit" name="accion" value="ocultar" class="accion-ocultar">Ocultar
+                                    </button>
+                                {% else %}
+                                    <button type="submit" name="accion" value="publicar" class="accion-publicar">Publicar
+                                    </button>
+                                {% endif %}
+                            </form>
+                            <form method="POST" action="{{ url_for('eliminar_noticia', noticia_id=noticia.id) }}" class="form-eliminar">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <input type="hidden" name="confirmacion" value="ELIMINAR">
+                                <button type="submit" class="accion-eliminar">Eliminar
+                                </button>
+                            </form>
+                        </div>
                     </div>
-
                 {% endfor %}
-
             {% else %}
-
-                <p>
-                    Todavía no existen noticias registradas.
+                <p>Todavia no existen noticias registradas.
                 </p>
-
             {% endif %}
-
         </section>
-
         <section class="panel-card">
-
-            <h2>Categorías disponibles</h2>
-
+            <h2>Categorias disponibles
+            </h2>
             {% if categorias %}
-
                 <ul>
                     {% for categoria in categorias %}
-                        <li>{{ categoria.nombre }}</li>
+                        <li>{{ categoria.nombre }}
+                        </li>
                     {% endfor %}
                 </ul>
-
             {% else %}
-
-                <p>
-                    No existen categorías registradas.
+                <p>No existen categorias registradas.
                 </p>
-
             {% endif %}
-
         </section>
-
+        <!-- Nueva seccion de consultas -->
+        <section class="panel-card" id="consultas">
+            <h2>Consultas recibidas
+            </h2>
+            <p>Mensajes enviados desde el formulario de contacto del Instituto Cumbres de Condores Poniente.
+            </p>
+            {% if mensajes_contacto %}
+                <div class="lista-consultas">
+                    {% for consulta in mensajes_contacto %}
+                        <article class="consulta-card">
+                            <div class="consulta-encabezado">
+                                <h3>{{ consulta.nombre }}
+                                </h3>
+                                {% if consulta.revisado %}
+                                    <span class="estado publicada">Revisado
+                                    </span>
+                                {% else %}
+                                    <span class="estado borrador">Pendiente
+                                    </span>
+                                {% endif %}
+                            </div>
+                            <p>
+                                <strong>Correo:
+                                </strong> {{ consulta.email }}
+                            </p>
+                            <p>
+                                <strong>Asunto:
+                                </strong> {{ consulta.asunto }}
+                            </p>
+                            <p>
+                                <strong>Fecha:
+                                </strong> {{ consulta.fecha_recepcion.strftime('%d/%m/%Y %H:%M') if consulta.fecha_recepcion else 'Sin fecha' }}
+                            </p>
+                            <div class="consulta-mensaje">
+                                <strong>Mensaje:
+                                </strong>
+                                <p>{{ consulta.mensaje }}
+                                </p>
+                            </div>
+                            <div class="consulta-acciones">
+                                <form method="POST" action="{{ url_for('cambiar_estado_consulta', consulta_id=consulta.id) }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    {% if consulta.revisado %}
+                                        <button type="submit" name="accion" value="pendiente" class="btn-pendiente">Marcar como pendiente
+                                        </button>
+                                    {% else %}
+                                        <button type="submit" name="accion" value="revisado" class="btn-revisado">Marcar como revisado
+                                        </button>
+                                    {% endif %}
+                                </form>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>Actualmente no hay consultas registradas.
+                </p>
+            {% endif %}
+        </section>
     </main>
-<script>
-document.querySelectorAll('.form-eliminar').forEach(formulario => {
-
-    formulario.addEventListener('submit', function(event) {
-
-        const confirmado = confirm(
-            '¿Estás seguro de que deseas eliminar esta noticia?\n\n' +
-            'Esta acción no se puede deshacer.'
-        );
-
-        if (!confirmado) {
-            event.preventDefault();
-        }
-
-    });
-
-});
-</script>
+    <script>
+        document.querySelectorAll('.form-eliminar').forEach(formulario => {
+        formulario.addEventListener('submit', function(event) {
+        if (!confirm('¿Estas seguro de que deseas eliminar esta noticia?\n\nEsta accion no se puede deshacer.')) event.preventDefault();
+        });
+        });
+    </script>
 </body>
 </html>
