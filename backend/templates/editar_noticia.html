@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Editar Noticia | ICCP</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #F4F7FA;
+            color: #1E293B;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        header {
+            background: #063988;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            color: #063988;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select,
+        textarea {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            font: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid #0A58CA;
+            outline-offset: 1px;
+        }
+
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button,
+        .volver {
+            padding: 13px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            font: inherit;
+        }
+
+        button {
+            border: none;
+            background: #E61F26;
+            color: white;
+            cursor: pointer;
+        }
+
+        .volver {
+            background: #EBF3FF;
+            color: #063988;
+        }
+
+        .mensaje {
+            padding: 12px;
+            background: #FEF3C7;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 20px;
+            }
+
+            .acciones > * {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Administración ICCP</h1>
+    </header>
+
+    <main>
+
+        <div class="card">
+
+            <h2>Editar noticia</h2>
+
+            <p>
+                Modifica los datos de la publicación.
+                Los cambios se guardarán en MySQL.
+            </p>
+
+            {% with mensajes = get_flashed_messages() %}
+                {% if mensajes %}
+                    {% for mensaje in mensajes %}
+                        <div class="mensaje" role="alert">
+                            {{ mensaje }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <label for="titulo">Título</label>
+
+                <input
+                    type="text"
+                    id="titulo"
+                    name="titulo"
+                    value="{{ noticia.titulo }}"
+                    maxlength="200"
+                    required
+                >
+
+                <label for="categoria_id">Categoría</label>
+
+                <select
+                    id="categoria_id"
+                    name="categoria_id"
+                    required
+                >
+
+                    {% for categoria in categorias %}
+
+                        <option
+                            value="{{ categoria.id }}"
+                            {% if categoria.id == noticia.categoria_id %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ categoria.nombre }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <label for="resumen">Resumen</label>
+
+                <textarea
+                    id="resumen"
+                    name="resumen"
+                    rows="3"
+                    maxlength="500"
+                >{{ noticia.resumen or '' }}</textarea>
+
+                <label for="contenido">Contenido completo</label>
+
+                <textarea
+                    id="contenido"
+                    name="contenido"
+                    rows="9"
+                    required
+                >{{ noticia.contenido }}</textarea>
+
+                <label for="imagen_url">Dirección de imagen</label>
+
+                <input
+                    type="text"
+                    id="imagen_url"
+                    name="imagen_url"
+                    value="{{ noticia.imagen_url or '' }}"
+                    maxlength="500"
+                >
+
+                <div class="acciones">
+
+                    <button type="submit">
+                        Guardar cambios
+                    </button>
+
+                    <a
+                        href="{{ url_for('panel_admin') }}"
+                        class="volver"
+                    >
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
